@@ -34,25 +34,40 @@ def read_feed_yahoo():
 def read_feed_expansion():
     from email.utils import parsedate_to_datetime
 
-    feed = feedparser.parse('https://e01-expansion.uecdn.es/rss/portada.xml')
-    print(f'Found expansion {len(feed.entries)} entries')
+    economia = feedparser.parse('https://e01-expansion.uecdn.es/rss/economia.xml')
+    banca = feedparser.parse('https://e01-expansion.uecdn.es/rss/empresasbanca.xml')
+
+    print(f'Found expansion {len(economia.entries) + len(banca.entries)} entries')
 
     news = []
 
     today = datetime.today().date()
     yesterday = today - timedelta(days=1)
 
-    for entry in range(len(feed.entries)):
+    for entry in range(len(economia.entries)):
 
-        pub_datetime = parsedate_to_datetime(feed.entries[entry].published)
+        pub_datetime = parsedate_to_datetime(economia.entries[entry].published)
 
         pub_date = pub_datetime.date()
 
         if pub_date == today or pub_date == yesterday: #change this
             news.append({
-            'title': feed.entries[entry].title,
-            'link': feed.entries[entry].link,
-            'published': feed.entries[entry].published,
+            'title': economia.entries[entry].title,
+            'link': economia.entries[entry].link,
+            'published': economia.entries[entry].published,
+        })
+
+    for entry in range(len(banca.entries)):
+
+        pub_datetime = parsedate_to_datetime(banca.entries[entry].published)
+
+        pub_date = pub_datetime.date()
+
+        if pub_date == today or pub_date == yesterday: #change this
+            news.append({
+            'title': banca.entries[entry].title,
+            'link': banca.entries[entry].link,
+            'published': banca.entries[entry].published,
         })
 
     return news
