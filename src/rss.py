@@ -134,7 +134,10 @@ def read_feeds():
     eleconomista = read_feed_eleconomista()
     print(f'Passed {len(eleconomista)} eleconomista entries')
 
-    news = expansion + eleconomista
+    elconfidencial = read_feed_elconfidencial()
+    print(f'Passed {len(elconfidencial)} elconfidencial entries')
+
+    news = expansion + eleconomista + elconfidencial
     print(f'Found {len(news)} entries')
 
     return news
