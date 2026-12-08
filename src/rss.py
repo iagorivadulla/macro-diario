@@ -72,8 +72,6 @@ def read_feed_expansion():
 
     return news
 
-
-
 def read_feed_eleconomista():
 
     news = []
@@ -103,7 +101,28 @@ def read_feed_eleconomista():
 
     return news
 
+def read_feed_elconfidencial():
+    mercados = feedparser.parse('https://rss.elconfidencial.com/mercados/')
+    economia = feedparser.parse('https://rss.elconfidencial.com/economia/')
+    espana = feedparser.parse('https://rss.elconfidencial.com/espana/')
 
+    feed = mercados.entries + economia.entries + espana.entries
+    news = []
+
+    max_age = datetime.now(timezone.utc) - timedelta(hours=24)
+
+    for entry in feed:
+
+        pub_datetime = datetime.fromisoformat(entry.published.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+        if pub_datetime >= max_age:
+            news.append({
+                'title': entry.title,
+                'link': entry.link,
+                'published': entry.published,
+            })
+
+    return news
 
 def read_feeds():
 
