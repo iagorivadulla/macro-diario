@@ -113,7 +113,7 @@ class SEOFullMetadata(BaseModel):
 # Base agent
 # ---------------------------------------------------------------------------
 
-def run_agent(system: str, prompt: str, model: str, schema: BaseModel = None, think: bool = False, temperature: float = 0.7, num_ctx: int = 6144) -> dict:
+def run_agent(system: str, prompt: str, model: str, schema: BaseModel = None, think: bool = False, temperature: float = 0.7, num_ctx: int = 4096) -> dict:
     kwargs = {
         "model": model,
         "messages": [
@@ -121,7 +121,7 @@ def run_agent(system: str, prompt: str, model: str, schema: BaseModel = None, th
             {"role": "user",   "content": prompt},
         ],
         "options": {"temperature": temperature, "num_ctx": num_ctx},
-        "keep_alive": True,
+        "keep_alive": 0,
         "think": think,
 
     }
@@ -1267,7 +1267,7 @@ def image_agent_v9(script_dict: dict, headless: bool = True) -> dict:
         options.add_argument("--no-sandbox")
         options.add_argument("--disable-dev-shm-usage")
         options.add_argument(f"--window-size={VIEWPORT_W},{VIEWPORT_H}")
-        driver = uc.Chrome(options=options, version_main=156)
+        driver = uc.Chrome(options=options, version_main=158)
         driver.set_page_load_timeout(25)
         return driver
 
