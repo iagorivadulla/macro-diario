@@ -50,7 +50,7 @@ def read_feed_expansion():
 
         pub_date = pub_datetime.date()
 
-        if pub_date == today or pub_date == yesterday: #change this
+        if pub_date == today: #change this
             news.append({
             'title': economia.entries[entry].title,
             'link': economia.entries[entry].link,
@@ -63,7 +63,7 @@ def read_feed_expansion():
 
         pub_date = pub_datetime.date()
 
-        if pub_date == today or pub_date == yesterday: #change this
+        if pub_date == today: #change this
             news.append({
             'title': banca.entries[entry].title,
             'link': banca.entries[entry].link,
