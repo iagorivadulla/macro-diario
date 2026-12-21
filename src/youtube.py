@@ -90,7 +90,7 @@ def upload_youtube_long(video_path, miniature_path, title, description):
     driver.implicitly_wait(15)
 
     #wait for 5 minutes to yt test our video
-    for i in range(300, 0, -1):
+    for i in range(200, 0, -1):
         print(f"Esperando {i} segundos hasta publicar", flush=True)
         time.sleep(1)
 
